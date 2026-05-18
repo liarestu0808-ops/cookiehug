@@ -1,0 +1,45 @@
+<?php include 'koneksi.php'; ?>
+
+<h2><center>Data Pesanan</center></h2>
+<h2>Mohon Isi Data Pesanan Anda</h2>
+<form method="POST" action="tambah.php">
+    Nama: <input type="text" name="nama"><br>
+    Jenis Cookies: <input type="text" name="jenis_cookies"><br>
+	Jumlah: <input type="text" name="jumlah"><br>
+	Tanggal: <input type="text" name="tanggal"><br>
+	Alamat: <input type="text" name="alamat"><br>
+    <button type="submit">Simpan</button>
+</form>
+
+<h2>Mohon Isi Data Pesanan Anda</h2>
+<table border="1">
+<tr>
+    <th>No</th
+	<th>Nama</th>
+    <th>Jenis Cookies</th>
+	<th>Jumlah</th
+	<th>Tanggal</th
+	<th>Alamat</th
+    <th>Aksi</th>
+</tr>
+
+<?php
+$no = 1;
+$data = mysqli_query($koneksi, "SELECT * FROM pesanan");
+while ($d = mysqli_fetch_array($data)) {
+?>
+<tr>
+    <td><?= $no++ ?></td>
+    <td><?= $d['nama'] ?></td>
+    <td><?= $d['jenis_cookies'] ?></td>
+	<td><?= $d['jumlah'] ?></td>
+	<td><?= $d['tanggal'] ?></td>
+	<td><?= $d['alamat'] ?></td>
+    <td>
+        <a href="edit.php?id=<?= $d['id'] ?>">Edit</a> |
+        <a href="hapus.php?id=<?= $d['id'] ?>">Hapus</a>
+    </td>
+</tr>
+<?php } ?>
+</table>
+
